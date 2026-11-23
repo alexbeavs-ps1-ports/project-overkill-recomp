@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Project Overkill"
+id = "SLES-00500"
+players = 1
+exe = "disc/SLES_005.00"
+disc = "disc/Project Overkill (Europe).cue"
+discs = ["disc/Project Overkill (Europe).cue"]
+disc_serials = ["SLES-00500"]
+load_address = "0x80010000"
+entry_pc = "0x800433AC"
+text_size = "0x001EA000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Project Overkill (Europe) (Track 1).bin"
+cue_name = "Project Overkill (Europe).cue"
+boot_exe = "SLES_005.00"
+known_sizes = [133760592]
+known_md5 = [
+  "f053f461e64db5ab58a40144f9a4931d",
+]
+known_sha1 = [
+  "6e1521a0cd65ad2899ba62e90c6d1c1ded17aee5",
+]
+known_crc32 = [
+  "8908cb35",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Project Overkill Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 22
+required_disc_fp = "789bf766efb58ee5b4bd06e5594d0324ca9e5175cbe36047f0905575aaad6fe2"

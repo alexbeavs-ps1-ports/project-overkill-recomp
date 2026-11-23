@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "project-overkill-psx",
+  "name": "Project Overkill",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "project-overkill-recomp",
+  "rom_identity": {
+    "crc32": [
+      "8908cb35"
+    ],
+    "md5": [
+      "f053f461e64db5ab58a40144f9a4931d"
+    ],
+    "sha1": [
+      "6e1521a0cd65ad2899ba62e90c6d1c1ded17aee5"
+    ],
+    "disc_serials": [
+      "SLES-00500"
+    ],
+    "sizes": [
+      133760592
+    ],
+    "filenames": [
+      "Project Overkill (Europe).cue",
+      "Project Overkill (Europe) (Track 1).bin"
+    ],
+    "track_counts": [
+      22
+    ],
+    "disc_fps": [
+      "789bf766efb58ee5b4bd06e5594d0324ca9e5175cbe36047f0905575aaad6fe2"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH5552.BIN",
+    "profile": "SCPH5552",
+    "crc32": [
+      "d786f0b9"
+    ],
+    "md5": [
+      "32736f17079d0b2b7024407c39bd3050"
+    ],
+    "sha1": [
+      "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0"
+    ],
+    "sha256": [
+      "1faaa18fa820a0225e488d9f086296b8e6c46df739666093987ff7d8fd352c09"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH5552.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/project-overkill-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "project-overkill-*-windows-x64.zip",
+      "linux-x64": "project-overkill-*-linux-x64.zip",
+      "macos-arm64": "project-overkill-*-macos-arm64.zip",
+      "macos-x64": "project-overkill-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "project_overkill.exe",
+    "linux": "project_overkill",
+    "macos": "project_overkill"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/project-overkill-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}

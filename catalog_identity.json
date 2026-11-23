@@ -1,0 +1,46 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Project Overkill",
+    "id": "SLES-00500",
+    "boot_exe": "SLES_005.00"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Project Overkill (Europe).cue",
+    "bin_name": "Project Overkill (Europe) (Track 1).bin",
+    "track_counts": [
+      22
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 133760592,
+      "md5": "f053f461e64db5ab58a40144f9a4931d",
+      "sha1": "6e1521a0cd65ad2899ba62e90c6d1c1ded17aee5",
+      "crc32": "8908cb35"
+    },
+    "disc_fp": "789bf766efb58ee5b4bd06e5594d0324ca9e5175cbe36047f0905575aaad6fe2"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x800433AC",
+    "text_size": "0x001EA000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 637,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
